@@ -1,0 +1,51 @@
+﻿@model PruebaMVC.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h3 class="mb-0">Iniciar Sesión</h3>
+                </div>
+
+                <div class="card-body p-4">
+                    @* Asegúrate de que asp-action coincida con el nombre en tu AccountController *@
+                    <form asp-action="Login" asp-controller="Account" method="post">
+
+                        @* Aquí aparecerá el mensaje "Credenciales inválidas" que enviamos desde el controlador *@
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Correo Electrónico</label>
+                            <input asp-for="Email" class="form-control" placeholder="ejemplo@dominio.com" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Contraseña</label>
+                            @* Agregamos type="password" para que no se vean los caracteres *@
+                            <input asp-for="Password" type="password" class="form-control" placeholder="Ingresa tu contraseña" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary py-2 fw-bold">Ingresar</button>
+                        </div>
+
+                        <hr />
+
+                        @* Como ahora tienes un sistema de registro, es vital poner el enlace aquí *@
+                        <div class="text-center">
+                            <p class="mb-0 small text-muted">¿No tienes cuenta?</p>
+                            <a asp-controller="Usuarios" asp-action="Registrar" class="btn btn-link btn-sm">Regístrate aquí</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
