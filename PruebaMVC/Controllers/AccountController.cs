@@ -85,5 +85,23 @@ namespace PruebaMVC.Controllers
         {
             return View();
         }
+
+
+        public IActionResult ProbarConexion()
+        {
+            try
+            {
+                using (SqlConnection conexion = new SqlConnection(_cadena))
+                {
+                    conexion.Open(); // Intento abrir la base de datos
+                    return Content("✅ ¡Conexión exitosa! El servidor respondió correctamente.");
+                }
+            }
+            catch (Exception ex)
+            {
+                // Si algo falla, te mostrará el error exacto aquí
+                return Content($"❌ Error al conectar: {ex.Message}");
+            }
+        }
     }
 }

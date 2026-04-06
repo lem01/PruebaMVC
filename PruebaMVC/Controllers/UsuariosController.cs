@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using PruebaMVC.Models;
 
 namespace PruebaMVC.Controllers
 {
+    [Authorize]
     public class UsuariosController : Controller
     {
 
